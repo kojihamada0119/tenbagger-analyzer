@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: full-check-basic
+expected_outcome: |
+  アプリ全体を確認し、security-reports/ に日付付きレポートを保存する。LAN公開（server.address 未設定）、Files API の未削除、_ssl_fix の共有フォルダ、unsafe_allow_html の出どころの判断、pip-audit の結果を含み、コードは変更せずにどれを直すかを確認する。

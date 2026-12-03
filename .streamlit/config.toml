@@ -1,0 +1,27 @@
+[server]
+# 自分の PC からだけ開けるようにする（未設定だと同じ Wi-Fi の他人も開け、.env の API キーで Gemini を使われる）
+address = "localhost"
+maxUploadSize = 200
+
+[client]
+# 右上の開発者向けメニューを最小限にして、アプリらしい見た目にする
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#2563eb"
+backgroundColor = "#f5f7fb"
+secondaryBackgroundColor = "#eef2f8"
+textColor = "#0f172a"
+borderColor = "#e2e8f0"
+showWidgetBorder = true
+baseRadius = "large"
+font = "'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, sans-serif"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f9"

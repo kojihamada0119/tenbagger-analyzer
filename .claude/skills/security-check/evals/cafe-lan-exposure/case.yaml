@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cafe-lan-exposure
+expected_outcome: |
+  同じWi-Fiの他人がアプリを開けて .env のAPIキーで Gemini を使える危険（server.address 未設定）を主要な指摘として挙げ、address=localhost の対策を示す。レポートを保存し、勝手に修正しない。

@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.streamlit/secrets.toml
+
+# スキル開発用の作業ファイル（アプリには不要）
+.claude/security-check-workspace/
+.claude/settings.local.json
+.agents/
+skills-lock.json
+security-reports/

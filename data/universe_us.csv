@@ -1,0 +1,84 @@
+# 米国の小型・中型成長株ユニバース（自由に追加・削除してください。name/sector は参考表示用）
+ticker,name,sector
+CELH,Celsius Holdings,Consumer
+HIMS,Hims & Hers Health,Healthcare
+DUOL,Duolingo,EdTech
+TMDX,TransMedics,Medical Devices
+RKLB,Rocket Lab,Space
+IONQ,IonQ,Quantum
+SOUN,SoundHound AI,AI
+OKLO,Oklo,Energy
+ASTS,AST SpaceMobile,Space
+AFRM,Affirm,FinTech
+SOFI,SoFi Technologies,FinTech
+UPST,Upstart,FinTech
+HOOD,Robinhood,FinTech
+TOST,Toast,FinTech
+GLBE,Global-e Online,E-commerce
+MNDY,monday.com,SaaS
+S,SentinelOne,Security
+PATH,UiPath,Automation
+DOCN,DigitalOcean,Cloud
+BRZE,Braze,SaaS
+FRSH,Freshworks,SaaS
+ASAN,Asana,SaaS
+GTLB,GitLab,DevOps
+CFLT,Confluent,Data
+IOT,Samsara,IoT
+NET,Cloudflare,Cloud
+DDOG,Datadog,Observability
+MDB,MongoDB,Database
+BILL,BILL Holdings,FinTech
+PCOR,Procore,SaaS
+ALKT,Alkami Technology,FinTech
+INTA,Intapp,SaaS
+PAYO,Payoneer,FinTech
+FOUR,Shift4 Payments,FinTech
+DLO,dLocal,FinTech
+NU,Nu Holdings,FinTech
+ONON,On Holding,Consumer
+CAVA,CAVA Group,Restaurants
+ELF,e.l.f. Beauty,Consumer
+AEHR,Aehr Test Systems,Semiconductors
+ONTO,Onto Innovation,Semiconductors
+NVMI,Nova,Semiconductors
+CAMT,Camtek,Semiconductors
+AMBA,Ambarella,Semiconductors
+ALAB,Astera Labs,Semiconductors
+CRDO,Credo Technology,Semiconductors
+NVTS,Navitas Semiconductor,Semiconductors
+POWL,Powell Industries,Industrials
+STRL,Sterling Infrastructure,Industrials
+IESC,IES Holdings,Industrials
+ROAD,Construction Partners,Industrials
+MOD,Modine Manufacturing,Industrials
+TGTX,TG Therapeutics,Biotech
+KRYS,Krystal Biotech,Biotech
+VKTX,Viking Therapeutics,Biotech
+MDGL,Madrigal Pharmaceuticals,Biotech
+AXSM,Axsome Therapeutics,Biotech
+INSM,Insmed,Biotech
+NTRA,Natera,Diagnostics
+GH,Guardant Health,Diagnostics
+PRCT,PROCEPT BioRobotics,Medical Devices
+INSP,Inspire Medical Systems,Medical Devices
+LNTH,Lantheus,Healthcare
+OSCR,Oscar Health,Insurance
+ALHC,Alignment Healthcare,Insurance
+LMND,Lemonade,Insurance
+ROOT,Root,Insurance
+KNSL,Kinsale Capital,Insurance
+PLMR,Palomar Holdings,Insurance
+DOCS,Doximity,Healthcare IT
+RDDT,Reddit,Internet
+NBIS,Nebius Group,AI Infrastructure
+CORZ,Core Scientific,AI Infrastructure
+IREN,IREN,AI Infrastructure
+APLD,Applied Digital,AI Infrastructure
+TEM,Tempus AI,Healthcare AI
+LUNR,Intuitive Machines,Space
+RDW,Redwire,Space
+ACHR,Archer Aviation,Aviation
+JOBY,Joby Aviation,Aviation
+SEZL,Sezzle,FinTech
+DAVE,Dave,FinTech
