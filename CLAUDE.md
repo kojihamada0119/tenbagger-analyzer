@@ -21,7 +21,7 @@ at = AppTest.from_file("views/2_🔍_個別銘柄分析.py", default_timeout=120
 at.session_state["single_ticker"] = "4478"   # ボタンを押す代わりに状態を先に入れておく
 at.run(); print([e.value for e in at.exception])
 ```
-API キーの読み込み先は次の順。`.env` の `GEMINI_API_KEY`（`.env.example` 参照）→ `st.secrets` → サイドバーでの入力（`st.session_state["gemini_api_key"]` に保存）。`GEMINI_MODEL` を設定すると既定のモデルを変えられる（任意）。
+API キーの読み込み先は次の順。`.env` の `GEMINI_API_KEY`（`.env.example` 参照）→ `st.secrets` → サイドバーでの入力（`st.session_state["gemini_api_key"]` に保存）。サイドバーで入力したキーは、「このブラウザにキーを保存する」がオンならブラウザの localStorage（`tenbagger.gemini_api_key`）にも保存し、次回は自動で読み込む（`ui._sync_browser_key()`、`st.components.v2` の JS 部品）。チェックを外すか入力欄を空にすると削除する。AppTest では JS が動かないので、この部分はブラウザで確認すること。`GEMINI_MODEL` を設定すると既定のモデルを変えられる（任意）。
 
 ## アーキテクチャ
 - `app.py` はエントリポイントで、`st.navigation` でメニュー（ホーム／個別銘柄分析／スクリーニング）を作り、`ui.apply_style()` で共通 CSS を当てる。中身は `views/` の各ファイル（ホームは `views/0_🏠_ホーム.py`）。

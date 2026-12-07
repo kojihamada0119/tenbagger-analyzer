@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 
 import streamlit as st
+import streamlit.components.v2  # noqa: F401  st.components.v2 を使うため
 
 from . import config, gemini_client
 from .prompts import QualitativeEval, ai_score
@@ -68,6 +69,56 @@ def _models(api_key: str) -> list[str]:
     return gemini_client.list_models(api_key)
 
 
+# ---------------------------------------------------------------- API キーのブラウザ保存
+# 利用者が入力したキーを、そのブラウザの localStorage に保存し、次回から自動で読み込む。
+# サーバーには保存しない（セッションが終われば消える）。
+_KEY_STORE_JS = """
+export default function(component) {
+    const { data, setStateValue } = component;
+    const K = "tenbagger.gemini_api_key";
+    let stored = "";
+    try {
+        if (data.clear) {
+            localStorage.removeItem(K);
+            return;
+        }
+        if (data.save) {
+            localStorage.setItem(K, data.save);
+            return;
+        }
+        stored = localStorage.getItem(K) || "";
+    } catch (e) {
+        return;  // localStorage が使えない（プライベートモードなど）
+    }
+    // まだキーがないときだけ、保存済みのキーを Python 側へ返す
+    if (!data.known && stored) {
+        setStateValue("stored", stored);
+    }
+}
+"""
+_key_store = st.components.v2.component("gemini_key_store", js=_KEY_STORE_JS)
+
+
+def _on_stored_key() -> None:
+    """ブラウザに保存されていたキーを受け取り、入力欄とセッションに入れる。"""
+    stored = (st.session_state.get("gemini_key_store") or {}).get("stored") or ""
+    if stored and not st.session_state.get("gemini_api_key"):
+        st.session_state["gemini_api_key"] = stored
+        st.session_state["api_key_input"] = stored
+        _models.clear()
+
+
+def _sync_browser_key(remember: bool) -> None:
+    """ブラウザの保存内容を、入力欄・チェックボックスの状態に合わせる。"""
+    key = config.clean_api_key(st.session_state.get("gemini_api_key"))
+    clear = not remember or st.session_state.get("_api_key_cleared", False)
+    _key_store(
+        data={"known": key or "", "save": key if remember and key else "", "clear": clear},
+        key="gemini_key_store", default={"stored": ""}, on_stored_change=_on_stored_key,
+        height=0,
+    )
+
+
 def sidebar() -> tuple[str | None, str]:
     """API キー入力とモデル選択。戻り値: (api_key, model)。"""
     with st.sidebar:
@@ -80,7 +131,10 @@ def sidebar() -> tuple[str | None, str]:
                 st.session_state["api_key_input"] = st.session_state.get("gemini_api_key", "")
 
             def _on_key_change() -> None:
-                st.session_state["gemini_api_key"] = st.session_state["api_key_input"]
+                value = st.session_state["api_key_input"]
+                st.session_state["gemini_api_key"] = value
+                # 入力欄を空にしたら、ブラウザに保存したキーも消す
+                st.session_state["_api_key_cleared"] = not value.strip()
                 _models.clear()
 
             st.text_input(
@@ -88,6 +142,13 @@ def sidebar() -> tuple[str | None, str]:
                 help="Google AI Studio で発行したキー（英数字の文字列）を貼り付けてください。"
                      ".env に GEMINI_API_KEY を書くと入力不要になります",
             )
+            remember = st.checkbox(
+                "このブラウザにキーを保存する", value=True, key="remember_api_key",
+                help="次回からキーの入力が不要になります。キーはこのブラウザの中だけに保存され、"
+                     "サーバーには保存されません。共用のパソコンではチェックを外してください"
+                     "（外すと保存済みのキーも削除します）。",
+            )
+            _sync_browser_key(remember)
         key = config.get_api_key()
         if source in (None, "session") and st.session_state.get("gemini_api_key") and not key:
             st.error("API キーの形式が正しくありません。Google AI Studio で発行した英数字のキーだけを貼り付けてください。")
